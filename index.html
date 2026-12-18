@@ -37,11 +37,13 @@ sitemap:
     <h2 class="row__label">Case studies</h2>
     <div class="row__body">
       {% for study in site.data.studies %}
+      {% unless study.id == "cache" or study.id == "workers" or study.id == "deploys" %}{% continue %}{% endunless %}
       <a class="study-link" href="{{ study.url | relative_url }}">
         <span>{{ study.title }}</span><span aria-hidden="true">→</span>
         <small>{{ study.result }}</small>
       </a>
       {% endfor %}
+      <p style="margin-top:1.5rem"><a href="{{ '/engineering/' | relative_url }}">All {{ site.data.studies | size }} case studies →</a></p>
     </div>
   </section>
 

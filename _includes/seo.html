@@ -5,7 +5,7 @@
 {%- assign seo_url = seo_url | default: site.github.url -%}
 
 {% if site.title_separator %}
-  {% assign title_separator = site.title_separator | default: '-' | replace: '|', '&#124;' %}
+  {% assign title_separator = page.title_separator | default: site.title_separator | default: '-' | replace: '|', '&#124;' %}
 {% endif %}
 
 {%- if page.title -%}
