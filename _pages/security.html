@@ -1,25 +1,23 @@
 ---
 layout: profile-page
 title: Security
-lede: My work securing Gumroad and reporting vulnerabilities to GitHub and Prezi.
-description: "Application security at Gumroad and responsible disclosure of vulnerabilities in GitHub Gist and Prezi."
+lede: Some of my security bug findings.
+description: "Security findings at GitHub, Gumroad and Prezi."
 permalink: '/security'
 ---
 
   <section class="row">
-    <h2 class="row__label">Application security</h2>
-    <div class="row__body">
-      <p>At <strong>Gumroad</strong>, I've found and fixed vulnerabilities in authentication and access control, including privilege escalation. I've also fixed server-side request forgery (SSRF) and cross-site scripting (XSS) vulnerabilities.</p>
-      <p>Before we <a href="https://github.com/antiwork/gumroad">open-sourced Gumroad</a>, I led the security review and fixed findings from a third-party audit.</p>
-    </div>
-  </section>
-
-  <section class="row">
-    <h2 class="row__label">Responsible disclosure</h2>
+    <h2 class="row__label">Findings</h2>
     <div class="row__body">
       <ul class="plain">
-        <li><strong>GitHub.</strong> I received a <a href="https://bounty.github.com/researchers/ershad.html">bug bounty</a> for reporting a vulnerability involving forks of private GitHub gists.</li>
-        <li><strong>Prezi.</strong> I received a bug bounty for reporting a vulnerability that exposed the titles of other users' private presentations.</li>
+        <li><strong>GitHub.</strong> Found a
+        <a href="https://bounty.github.com/researchers/ershad.html">security bug</a> related to forked
+        private GitHub gists, and was awarded a bounty for it.</li>
+        <li><strong>Gumroad.</strong> Found and fixed vulnerabilities in authentication and access control.
+        Led the security review and fixed findings from a third-party audit before we
+        <a href="https://github.com/antiwork/gumroad">open-sourced Gumroad</a>.</li>
+        <li><strong>Prezi.</strong> Found a vulnerability that could be used to retrieve the titles of
+        other users' private presentations, and was awarded a bounty for it.</li>
       </ul>
     </div>
   </section>
