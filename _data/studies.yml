@@ -1,0 +1,37 @@
+- id: analytics
+  label: Data migration
+  title: Moving email analytics without changing what a click means
+  result: 970 million items migrated · 88% lower cost
+  problem: When creators send emails through Gumroad, they want to know how many people clicked a link. During the move from MongoDB to DynamoDB, I found a problem with the obvious migration check. Some clicks appeared more than once in MongoDB. Comparing row counts would flag a correct migration as a failure.
+  change: I wrote new events to both stores behind a feature flag and piloted the backfill with one seller. For the full run, I compared distinct recipient and link pairs within each email against the new store. That let me verify about 970 million items with zero mismatches before retiring MongoDB.
+  metric: Time to look up email statistics
+  before: 861 ms
+  after: 7.3 ms
+  width: 0.848
+  note: Lookup latency fell by 99.2%. The cost of running email analytics fell by 88%.
+  refs: [7297, 7317, 7327, 7425]
+- id: workers
+  label: Infrastructure
+  title: Cutting Sidekiq costs while jobs started sooner
+  result: 74 s to 19 s at the 99th percentile · 69% lower cost
+  problem: I wanted to spend less on background workers without making creators wait longer for work to start. Average wait time could hide the slowest jobs, so I tracked the 99th percentile alongside cost.
+  change: I changed how the worker fleet scaled and ran two Sidekiq processes per host. That created a shutdown problem. Each process lived in a separate container, and the old shutdown routine could see only one. I tagged both with the host ID so a retiring machine could stop both processes taking new jobs and wait for their work to finish.
+  metric: Queue wait at the 99th percentile
+  before: 74 s
+  after: 19 s
+  width: 25.676
+  note: The wait fell by 55 seconds, or about 74%. Worker costs fell by 69%. These savings are part of the roughly $265K I cut from annual infrastructure spending across Gumroad.
+  refs: [8235]
+- id: deploys
+  label: Reliability
+  title: Eliminating bursts of 504 errors during deploys
+  result: Deployment bursts of 6,000–17,000 HTTP 504 errors fell to zero
+  problem: During a deploy, traffic shifts between groups of servers. When the Rails server’s connection queue filled, nginx could spend up to a minute waiting to connect. Each waiting request occupied a connection slot, so a brief overload could keep affecting new requests.
+  change: I made nginx reuse connections to Puma and raised its connection limit. I also increased Puma’s backlog from 1,024 to 4,096 and reduced the connection timeout from 60 seconds to two. The larger queue absorbed bursts, and the shorter timeout freed up slots when Puma still couldn’t accept a connection.
+  metric: HTTP 504 errors in a deployment burst
+  before: 6,000–17,000
+  after: '0'
+  width: 0
+  range: true
+  note: The deployment bursts disappeared. The shaded band shows the observed range before the changes. This comparison covers deploys only.
+  refs: [7527, 7538]

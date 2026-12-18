@@ -1,0 +1,30 @@
+---
+layout: profile-page
+title: Engineering at Gumroad
+lede: Three production changes I made at Gumroad, the tradeoffs behind them and the results I measured.
+description: "Engineering case studies on database migration, background jobs and deployment reliability at Gumroad."
+permalink: /engineering/
+---
+{% for study in site.data.studies %}
+<article class="row study" id="{{ study.id }}">
+  <div class="row__label">0{{ forloop.index }} / {{ study.label }}</div>
+  <div class="row__body">
+    <h2>{{ study.title }}</h2>
+    <p>{{ study.problem }}</p>
+    <p>{{ study.change }}</p>
+    <figure>
+      <figcaption>{{ study.metric }}</figcaption>
+      <div class="metric">Before <span>{{ study.before }}</span></div>
+      <div class="track" aria-hidden="true"><div class="bar" {% if study.range %}style="background:linear-gradient(to right,var(--ink-2) 35.29%,var(--ink-3) 35.29%)"{% endif %}></div></div>
+      <div class="metric">After <span>{{ study.after }}</span></div>
+      <div class="track" aria-hidden="true"><div class="bar after" style="width:{{ study.width }}%"></div></div>
+    </figure>
+    <p>{{ study.note }}</p>
+    <p class="source">Code on GitHub {% for n in study.refs %}<a href="https://github.com/antiwork/gumroad/pull/{{ n }}">#{{ n }}</a>{% unless forloop.last %} · {% endunless %}{% endfor %}</p>
+  </div>
+</article>
+{% endfor %}
+  <section class="row">
+    <h2 class="row__label">Get in touch</h2>
+    <div class="row__body"><p>Have an engineering problem you'd like to talk through? <a href="mailto:hello@ershadk.com">I'd love to hear about it.</a></p></div>
+  </section>
