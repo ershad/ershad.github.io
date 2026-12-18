@@ -37,7 +37,7 @@ sitemap:
     <h2 class="row__label">Case studies</h2>
     <div class="row__body">
       {% for study in site.data.studies %}
-      <a class="study-link" href="{{ '/engineering/' | relative_url }}#{{ study.id }}">
+      <a class="study-link" href="{{ study.url | relative_url }}">
         <span>{{ study.title }}</span><span aria-hidden="true">→</span>
         <small>{{ study.result }}</small>
       </a>
