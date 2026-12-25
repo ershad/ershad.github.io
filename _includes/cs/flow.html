@@ -1,0 +1,7 @@
+{% assign f = include.flow %}<figure class="fig" role="group" aria-label="{{ f.title | escape }}">
+<figcaption>{{ f.title }}</figcaption>
+{% for lane in f.lanes %}<div class="lane">{% if lane.label %}<div class="lane__label">{{ lane.label }}</div>{% endif %}<ol class="flow">
+{% for s in lane.steps %}<li class="{{ s.tone }}"><b>{{ s.t }}</b>{% if s.d %}<span>{{ s.d }}</span>{% endif %}</li>
+{% endfor %}</ol></div>
+{% endfor %}{% if f.note %}<p class="fig__note">{{ f.note }}</p>{% endif %}
+</figure>

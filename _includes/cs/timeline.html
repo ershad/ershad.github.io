@@ -1,0 +1,5 @@
+{% assign c = include.timeline %}<figure class="fig" role="group" aria-label="{{ c.title | escape }}">
+<figcaption>{{ c.title }}</figcaption>
+<ol class="tl">{% for r in c.rows %}<li{% if r.tone %} class="{{ r.tone }}"{% endif %}><span>{{ r.w }}</span><div>{{ r.t }}</div></li>{% endfor %}</ol>
+{% if c.note %}<p class="fig__note">{{ c.note }}</p>{% endif %}
+</figure>

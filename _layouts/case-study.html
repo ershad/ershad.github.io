@@ -1,22 +1,13 @@
 ---
 layout: profile-page
 ---
+{% include cs/styles.html %}
 {% assign study = site.data.studies | where: "id", page.study | first %}
-<article class="row study">
-  <div class="row__label">{{ study.label }}</div>
-  <div class="row__body">
-    <p>{{ study.problem }}</p>
-    <p>{{ study.change }}</p>
-    <figure>
-      <figcaption>{{ study.metric }}</figcaption>
-      <div class="metric">Before <span>{{ study.before }}</span></div>
-      <div class="track" aria-hidden="true"><div class="bar" {% if study.before_width %}style="width:{{ study.before_width }}%"{% elsif study.range %}style="background:linear-gradient(to right,var(--ink-2) 35.29%,var(--ink-3) 35.29%)"{% endif %}></div></div>
-      <div class="metric">After <span>{{ study.after }}</span></div>
-      <div class="track" aria-hidden="true"><div class="bar after" style="width:{{ study.width }}%"></div></div>
-    </figure>
-    <p>{{ study.note }}</p>
-    <p class="source">{% if study.refs %}Code on GitHub {% for n in study.refs %}<a href="https://github.com/antiwork/gumroad/pull/{{ n }}">#{{ n }}</a>{% unless forloop.last %} · {% endunless %}{% endfor %}{% endif %}{% if study.post %}{% if study.refs %} · {% endif %}<a href="https://x.com/ershus/status/{{ study.post }}">My original post on X</a>{% endif %}</p>
-    <p><a href="{{ '/engineering/' | relative_url }}">← All case studies</a></p>
-  </div>
+{% if page.facts %}<dl class="facts">{% for f in page.facts %}<div><dt>{{ f.k }}</dt><dd>{{ f.v }}</dd></div>{% endfor %}</dl>{% endif %}
+<article class="prose">
+{{ content }}
+{% if study.refs or study.post %}<p class="source">{% if study.refs %}Code on GitHub: {% for n in study.refs %}<a href="https://github.com/antiwork/gumroad/pull/{{ n }}">#{{ n }}</a>{% unless forloop.last %} · {% endunless %}{% endfor %}{% endif %}{% if study.post %}{% if study.refs %} · {% endif %}<a href="https://x.com/ershus/status/{{ study.post }}">My original post on X</a>{% endif %}</p>{% endif %}
 </article>
+{% for s in site.data.studies %}{% if s.id == page.study %}{% unless forloop.last %}{% assign n = forloop.index %}{% assign next = site.data.studies[n] %}{% endunless %}{% endif %}{% endfor %}
+<nav class="pager" aria-label="Case studies"><a href="{{ '/engineering/' | relative_url }}">← All case studies</a>{% if next %}<a href="{{ next.url | relative_url }}">Next: {{ next.title }} →</a>{% endif %}</nav>
 {% include study-contact.html %}

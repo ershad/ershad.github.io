@@ -1,0 +1,54 @@
+<style>
+  .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+  .facts { display:grid; grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr)); gap:1.2rem 1.5rem; margin:0; padding:1.4rem 0; border-top:1px solid var(--rule); }
+  .facts div { display:flex; flex-direction:column-reverse; justify-content:flex-end; }
+  .facts dd { margin:0; font:500 1.65rem/1.2 var(--sans); letter-spacing:-.02em; color:var(--ink); }
+  .facts dt { font-size:.84rem; line-height:1.45; color:var(--ink-2); margin-top:.25rem; }
+  .prose { border-top:1px solid var(--rule); padding:1.5rem 0 2.4rem; }
+  .prose > p, .prose > ul, .prose > ol { max-width:43rem; }
+  .prose h2 { font:400 1.55rem/1.2 var(--serif); color:var(--ink); margin:2.3rem 0 .7rem; }
+  .prose p { margin:0 0 1rem; }
+  .prose li { margin-bottom:.5rem; }
+  .prose strong { color:var(--ink); font-weight:500; }
+  .prose code { font:.86em var(--mono); background:var(--paper-sunk); padding:.1em .3em; border-radius:3px; overflow-wrap:anywhere; }
+  .prose > table { width:100%; border-collapse:collapse; margin:1.4rem 0; font-size:.9rem; line-height:1.5; }
+  .prose > table th { text-align:left; font-weight:500; color:var(--ink); }
+  .prose > table th, .prose > table td { padding:.5rem 1rem .5rem 0; border-bottom:1px solid var(--rule); vertical-align:top; }
+  .source { font-size:.88rem; }
+  .fig { margin:1.7rem 0; padding:1.2rem 1.3rem; background:var(--paper-sunk); border-radius:6px; }
+  .fig figcaption { font-size:.96rem; font-weight:500; color:var(--ink); line-height:1.45; margin-bottom:.9rem; }
+  .prose .fig__note { font-size:.84rem; line-height:1.55; margin:.9rem 0 0; color:var(--ink-2); }
+  .bars { width:100%; border-collapse:collapse; font-size:.86rem; line-height:1.4; }
+  .bars th { text-align:left; font-weight:400; color:var(--ink-2); width:38%; padding:.38rem 1rem .38rem 0; vertical-align:middle; }
+  .bars th small { display:block; font-size:.76rem; color:var(--ink-2); }
+  .bars td { padding:.38rem 0; vertical-align:middle; }
+  .bars__v { float:right; width:6.2rem; padding-left:.7rem; color:var(--ink); font-variant-numeric:tabular-nums; }
+  .bars__t { display:block; margin-right:6.2rem; height:14px; }
+  .bars__t i { display:block; height:100%; min-width:2px; background:var(--accent); border-radius:0 4px 4px 0; }
+  .bars .before i { background:var(--ink-3); }
+  .lane + .lane { margin-top:1.1rem; }
+  .lane__label { font:500 .72rem/1.5 var(--mono); color:var(--ink-2); margin-bottom:.4rem; }
+  .flow { list-style:none; margin:0; padding:0; display:flex; gap:1.6rem; }
+  .flow li { position:relative; flex:1 1 0; min-width:0; margin:0; padding:.6rem .7rem; background:var(--paper); border:1px solid var(--rule); border-radius:5px; font-size:.8rem; line-height:1.42; }
+  .flow li + li::before { content:"→"; position:absolute; left:-1.35rem; top:50%; transform:translateY(-50%); color:var(--ink-2); font-size:1rem; }
+  .flow b { display:block; font-weight:500; color:var(--ink); }
+  .flow .new { border-color:var(--accent); background:linear-gradient(var(--accent-wash),var(--accent-wash)),var(--paper); }
+  .flow .bad { border:1px dashed var(--ink-2); }
+  .tl { list-style:none; margin:0; padding:0; font-size:.88rem; line-height:1.5; }
+  .tl li { display:grid; grid-template-columns:7rem 1fr; gap:1rem; margin:0; padding:.45rem 0; border-top:1px solid var(--rule); }
+  .tl li:first-child { border-top:0; }
+  .tl span { font:.76rem/1.75 var(--mono); color:var(--ink-2); }
+  .tl .bad div::before { content:"Went wrong: "; font-weight:500; color:var(--ink); }
+  .pager { display:flex; justify-content:space-between; gap:1.5rem; flex-wrap:wrap; padding:1.3rem 0; border-top:1px solid var(--rule); font-size:.9rem; }
+  .pager a:hover { color:var(--accent); }
+  .page-lede.result { font-family:var(--sans); font-size:1rem; color:var(--ink-2); }
+  @media (max-width:44rem) {
+    .flow { flex-direction:column; gap:1.5rem; }
+    .flow li + li::before { content:"↓"; left:1rem; top:-1.45rem; transform:none; }
+    .bars, .bars tbody, .bars tr, .bars th, .bars td { display:block; width:auto; }
+    .bars th { padding:.5rem 0 .15rem; } .bars td { padding:0; }
+    .tl li { grid-template-columns:1fr; gap:.1rem; }
+    .fig { padding:1rem; }
+  }
+  @media print { .fig { break-inside:avoid; } .bars i, .flow li { print-color-adjust:exact; -webkit-print-color-adjust:exact; } }
+</style>

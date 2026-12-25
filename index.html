@@ -1,6 +1,6 @@
 ---
 layout: profile
-description: "Independent Engineering Consultant and former CEO of Gumroad. I help teams reduce cloud costs, improve reliability and secure production systems."
+description: "Independent engineering consultant and former CEO of Gumroad. I cut cloud costs, fix reliability problems and secure production systems, including AI agents."
 header:
   og_image: /assets/images/ershad-avatar.jpg
 sitemap:
@@ -22,7 +22,7 @@ sitemap:
 
   <section class="lede">
     <p>I help companies cut cloud costs, improve reliability and secure their applications. I also work with Gumroad as a fractional Staff Engineer.</p>
-    <p>I've looked after Gumroad's infrastructure and security since 2017. Gumroad processes over $100M in sales a year. Along the way I cut about $265K a year from our infrastructure bill and led the security work that let us open-source Gumroad's codebase.</p>
+    <p>I've looked after Gumroad's infrastructure and security since 2017. It processes over $100M in sales a year and serves more than 7 billion requests a month. Since September I've cut up to $320K a year from its infrastructure costs, while background jobs and email reports got faster. I also led the security work that let us open-source the codebase.</p>
   </section>
 
   <div class="actions">
@@ -36,7 +36,7 @@ sitemap:
     <h2 class="row__label">Case studies</h2>
     <div class="row__body">
       {% for study in site.data.studies %}
-      {% unless study.id == "cache" or study.id == "workers" or study.id == "deploys" %}{% continue %}{% endunless %}
+      {% unless study.featured %}{% continue %}{% endunless %}
       <a class="study-link" href="{{ study.url | relative_url }}">
         <span>{{ study.title }}</span><span aria-hidden="true">→</span>
         <small>{{ study.result }}</small>
@@ -63,7 +63,7 @@ sitemap:
         <div>
           <h3 class="job__org">Gumroad</h3>
           <p class="job__roles">Senior Engineer → Staff Engineer → CEO → Fractional Staff Engineer</p>
-          <p class="job__note">I run infrastructure serving over 7 billion requests a month. I led the technical work to open-source Gumroad and migrated nearly a billion email analytics records to DynamoDB. As CEO, I led strategy, product and operations.</p>
+          <p class="job__note">I run the infrastructure and lead security. Recent work includes upgrading MySQL and Redis, moving nearly a billion email analytics records to DynamoDB, and re-encrypting stored tax and bank details. I also led the technical work to open-source Gumroad. As CEO, I led strategy, product and operations.</p>
         </div>
       </article>
 
@@ -96,19 +96,19 @@ sitemap:
     <div class="row__body">
       <div class="stack">
         <h3 class="stack__name">Infrastructure &amp; DevOps</h3>
-        <div class="stack__items">AWS · Terraform · Packer · Nomad · Consul · Docker · GitHub Actions · Cloudflare · Heroku · Ansible · Chef</div>
+        <div class="stack__items">AWS · Terraform · Packer · Nomad · Consul · Docker · GitHub Actions · Cloudflare · Cloudflare Workers · OpenSearch</div>
       </div>
       <div class="stack">
         <h3 class="stack__name">Security</h3>
-        <div class="stack__items">Application security · vulnerability research · fraud prevention · secrets management · SSO and access control · Vault · Okta</div>
+        <div class="stack__items">Application security · vulnerability research · fraud prevention · encryption and key rotation · post-quantum TLS · secrets management · access control · Vault</div>
       </div>
       <div class="stack">
         <h3 class="stack__name">Backend &amp; product</h3>
-        <div class="stack__items">Ruby on Rails · Ruby · Python · Go · Elixir / Phoenix · PostgreSQL · MySQL · MongoDB · DynamoDB · Redis · Elasticsearch</div>
+        <div class="stack__items">Ruby on Rails · Ruby · Python · Go · Elixir / Phoenix · PostgreSQL · MySQL · DynamoDB · Redis / Valkey · Elasticsearch</div>
       </div>
       <div class="stack">
         <h3 class="stack__name">Frontend &amp; AI-native systems</h3>
-        <div class="stack__items">TypeScript · React · Next.js · Claude Code · Anthropic and OpenAI APIs · RAG · LLM-backed workflows, agents and internal tooling</div>
+        <div class="stack__items">TypeScript · React · Next.js · Claude Code · Anthropic and OpenAI APIs · RAG · agents and internal tooling · model routing and prompt caching</div>
       </div>
     </div>
   </section>
@@ -139,8 +139,8 @@ sitemap:
         <a href="https://bounty.github.com/researchers/ershad.html">Researcher page</a>.</li>
         <li><strong>Prezi bug bounty.</strong> Reported a vulnerability that exposed presentation titles
         held in the database.</li>
-        <li><strong>Google Summer of Code, 2013 &amp; 2014.</strong> Mentored and assessed students at
-        <a href="https://smc.org.in">Swathanthra Malayalam Computing</a>, and built the Grandham
+        <li><strong>Google Summer of Code.</strong> Student in 2013 and mentor in 2014 with
+        <a href="https://smc.org.in">Swathanthra Malayalam Computing</a>. Built the Grandham
         bibliography platform and APIs.</li>
         <li><strong>Wikimedia DevCamp, 2012.</strong> Won “Most Innovative Project” at IIM Bangalore.</li>
       </ul>

@@ -1,110 +1,21 @@
-- id: cache
-  url: /case-studies/cdn-cache-keys/
-  label: CDN
-  title: Why the same file missed the cache on every storefront
-  result: Cache hit rate rose from 5% to 95% · About $11K saved per year
-  problem: Gumroad creators can sell through their own domains. Two storefronts could request the same static file, yet CloudFront would fetch it twice. The Origin header was part of the cache key, so every seller domain got its own copy.
-  change: I separated the file from the browser permissions that travel with it. CloudFront could reuse the same file across domains. A Cloudflare response header rule handled cross-origin access, replacing a function that ran on every request.
-  metric: Static asset cache hit rate
-  before: 5%
-  after: 95%
-  before_width: 5
-  width: 95
-  note: For every 100 requests, about 95 used to miss the cache. After the change, about five did. The new key applies to shared static files, where the requesting storefront doesn’t change the content.
-  post: '2114725705569444208'
-- id: webhook
-  url: /case-studies/go-webhook-receiver/
-  label: Backend
-  title: Moving one busy email webhook from Rails to Go
-  result: 86% lower running cost · About $14K saved per year
-  problem: Each email event from Resend went through the full Rails application. The endpoint had a small job. It checked the signature, filtered events and put work on a queue. At peak load we ran 12 servers to handle it.
-  change: I wrote a small Go service that verified the same signatures and sent Sidekiq exactly the job payload it already understood. If the receiver couldn’t decide whether an event mattered, it passed it along for processing. That let us change the receiver without rewriting the workers.
-  metric: Servers handling webhook traffic in the reported comparison
-  before: '12'
-  after: 3 smaller servers
-  width: 25
-  note: The Go receiver used about 11 MB of memory. We could run fewer, smaller machines and keep the rest of the application in Rails. The 86% saving applies to the webhook service.
-  refs: [8398]
-  post: '2110612967104635087'
-- id: mysql
-  url: /case-studies/mysql-extended-support/
-  label: Databases
-  title: Removing a $3,200 monthly MySQL support charge
-  result: RDS Extended Support fees fell to zero
-  problem: When MySQL 8.0 left standard support, Amazon RDS started charging us for every hour each database vCPU ran on the old version. We were spending about $3,200 a month on that fee alone.
-  change: I made our replication monitoring work on both versions first. Then I moved development and CI to MySQL 8.4 so we could catch compatibility problems before touching production. We used RDS Blue/Green Deployments to move staging and production to 8.4 LTS.
-  metric: Monthly RDS Extended Support fees
-  before: ~$3,200
-  after: $0
-  width: 0
-  note: That removed roughly $39,000 in annual fees. The databases still carried their ordinary compute and storage costs.
-  refs: [8056]
-  post: '2108574991352795455'
-- id: video
-  url: /case-studies/video-transfer-costs/
-  label: Video
-  title: Changing how the transcoder fetched videos from S3
-  result: About $860 saved per month on video transfers
-  problem: Our video transcoder ran on Hetzner. Every time it fetched a source video directly from S3, we paid for internet data transfer. One month, those reads cost $935.
-  change: I added a signed CloudFront URL to the transcoding request behind a feature flag. The URL gave the transcoder temporary access to the file. I kept the original S3 reference in the request so we could roll out the change incrementally.
-  metric: Monthly transfer cost for source videos
-  before: $935
-  after: ~$75 estimated
-  width: 8.02
-  note: We paid no transfer fee from S3 to CloudFront, and our negotiated CloudFront rate was lower for the remaining trip. The estimate subtracts the reported monthly savings from the original bill. Other teams should compare their own transfer rates first.
-  refs: [8645]
-  post: '2114425301065515042'
-- id: valkey
-  url: /case-studies/redis-to-valkey/
-  label: Infrastructure
-  title: How we cut Gumroad’s ElastiCache bill by 69%
-  result: About $2,200 saved per month · No application changes
-  problem: AWS priced Valkey about 20% below Redis at the time of our migration. Moving the same workload to the new engine would save money, but we’d still be paying for all the capacity we had provisioned.
-  change: We moved Gumroad’s Redis workloads to Valkey, adjusted node sizes to fit demand and reserved the capacity we expected to keep. Our application could keep using the same Redis commands without any code changes.
-  metric: ElastiCache spend as a share of the original bill
-  before: 100%
-  after: 31%
-  width: 31
-  note: The combined changes saved about $27,000 a year. The engine discount explains only part of that result. Sizing and reservations accounted for the rest.
-  post: '2114415407948063007'
-- id: analytics
-  url: /case-studies/email-analytics-migration/
-  label: Data migration
-  title: Moving email analytics without changing what a click means
-  result: 970 million items migrated · 85% lower cost
-  problem: When creators send emails through Gumroad, they want to know how many people clicked a link. During the move from MongoDB to DynamoDB, I found a problem with the obvious migration check. Some clicks appeared more than once in MongoDB. Comparing row counts would flag a correct migration as a failure.
-  change: I wrote new events to both stores behind a feature flag and piloted the backfill with one seller. For the full run, I compared distinct recipient and link pairs within each email against the new store. That let me verify about 970 million items with zero mismatches before retiring MongoDB.
-  metric: Time to look up email statistics
-  before: 861 ms
-  after: 7.3 ms
-  width: 0.848
-  note: Lookup latency fell by 99.2%. Monthly database costs fell from $1,378 to $207, a reduction of about 85%.
-  post: '2115766090764795906'
-  refs: [7297, 7317, 7327, 7425]
-- id: workers
-  url: /case-studies/sidekiq-optimization/
-  label: Infrastructure
-  title: Cutting Sidekiq costs while jobs started sooner
-  result: 74 s to 19 s at the 99th percentile · 69% lower cost
-  problem: I wanted to spend less on background workers without making creators wait longer for work to start. Average wait time could hide the slowest jobs, so I tracked the 99th percentile alongside cost.
-  change: I changed how the worker fleet scaled and ran two Sidekiq processes per host. That created a shutdown problem. Each process lived in a separate container, and the old shutdown routine could see only one. I tagged both with the host ID so a retiring machine could stop both processes taking new jobs and wait for their work to finish.
-  metric: Queue wait at the 99th percentile
-  before: 74 s
-  after: 19 s
-  width: 25.676
-  note: The wait fell by 55 seconds, or about 74%. Worker costs fell by 69%. These savings are part of the roughly $265K I cut from annual infrastructure spending across Gumroad.
-  refs: [8235]
-- id: deploys
-  url: /case-studies/deployment-reliability/
-  label: Reliability
-  title: Eliminating bursts of 504 errors during deploys
-  result: Deployment bursts of 6,000–17,000 HTTP 504 errors fell to zero
-  problem: During a deploy, traffic shifts between groups of servers. When the Rails server’s connection queue filled, nginx could spend up to a minute waiting to connect. Each waiting request occupied a connection slot, so a brief overload could keep affecting new requests.
-  change: I made nginx reuse connections to Puma and raised its connection limit. I also increased Puma’s backlog from 1,024 to 4,096 and reduced the connection timeout from 60 seconds to two. The larger queue absorbed bursts, and the shorter timeout freed up slots when Puma still couldn’t accept a connection.
-  metric: HTTP 504 errors in a deployment burst
-  before: 6,000–17,000
-  after: '0'
-  width: 0
-  range: true
-  note: The deployment bursts disappeared. The shaded band shows the observed range before the changes. This comparison covers deploys only.
-  refs: [7527, 7538]
+# Listing data for /engineering/, the homepage and the case-study layout.
+# The text, charts and diagrams live in _pages/<slug>.md. Order here is display order.
+- {id: savings, group: Cloud costs, featured: true, url: /case-studies/infrastructure-savings/, title: "Where up to $320K a year of infrastructure savings came from", result: "Dozens of changes in four months · AWS bill down about 31%"}
+- {id: mysql, group: Cloud costs, url: /case-studies/mysql-extended-support/, title: "Removing a $3,200 monthly MySQL support charge", result: "MySQL 8.4 upgrade · Extended Support fees fell to zero", refs: [8056], post: '2108574991352795455'}
+- {id: valkey, group: Cloud costs, url: /case-studies/redis-to-valkey/, title: "How we cut Gumroad’s ElastiCache bill by 69%", result: "About $2,200 saved per month · No application changes", refs: [8555], post: '2114415407948063007'}
+- {id: webhook, group: Cloud costs, url: /case-studies/go-webhook-receiver/, title: "Moving one busy email webhook from Rails to Go", result: "86% lower running cost · About $14K saved per year", refs: [8398], post: '2110612967104635087'}
+- {id: gostop, group: Cloud costs, url: /case-studies/stopping-a-go-rewrite/, title: "Stopping a Go rewrite that worked", result: "Four routes at 100% of traffic, then removed after two weeks", refs: [8802, 9172]}
+- {id: workers, group: Cloud costs, featured: true, url: /case-studies/sidekiq-optimization/, title: "Cutting Sidekiq costs while jobs started sooner", result: "74 s to 19 s at the 99th percentile · 69% lower cost", refs: [8235]}
+- {id: cache, group: Cloud costs, url: /case-studies/cdn-cache-keys/, title: "Why the same file missed the cache on every storefront", result: "Cache hit rate rose from 5% to 95% · About $11K saved per year", post: '2114725705569444208'}
+- {id: video, group: Cloud costs, url: /case-studies/video-transfer-costs/, title: "Changing how the transcoder fetched videos from S3", result: "About $860 saved per month on video transfers", refs: [8645], post: '2114425301065515042'}
+- {id: previews, group: Cloud costs, url: /case-studies/preview-environments/, title: "Giving preview apps and old images an expiry date", result: "Preview hosts fell from about 85 to 5–9 · Image storage down 85%"}
+- {id: logs, group: Cloud costs, url: /case-studies/log-pipeline/, title: "Halving log volume, then shrinking the cluster behind it", result: "58% less log data a day · About $1,290 saved per month", refs: [8757], post: '2116213416318963775'}
+- {id: vercel, group: Cloud costs, url: /case-studies/leaving-vercel/, title: "Moving every live site off Vercel, Neon and Supabase", result: "63 projects to 0 · About $630 saved per month", refs: []}
+- {id: agent, group: AI systems, featured: true, url: /case-studies/ai-agent-model-costs/, title: "Running an AI agent’s model for 85% less", result: "Same token mix, priced across providers · Tested on caching, bursts and tool calls"}
+- {id: analytics, group: Databases, featured: true, url: /case-studies/email-analytics-migration/, title: "Moving email analytics without changing what a click means", result: "970 million items migrated · 85% lower cost", refs: [7297, 7317, 7327, 7425, 8410], post: '2115766090764795906'}
+- {id: index, group: Databases, url: /case-studies/billion-row-index/, title: "Building an index on a billion-row table while deploys kept running", result: "1.04 billion rows · 2–3 seconds of replica lag", refs: [9132, 9133, 9168]}
+- {id: autocomplete, group: Databases, url: /case-studies/search-autocomplete/, title: "The autocomplete that searched fourteen years of page views", result: "657 shards to 12 · Median query from 73 to 21 ms", refs: [9267]}
+- {id: deploys, group: Reliability, featured: true, url: /case-studies/deployment-reliability/, title: "Finding the connection limits behind error bursts", result: "Three limits between the load balancer and Rails, fixed in turn", refs: [7527, 7538, 7651, 7572]}
+- {id: domains, group: Reliability, url: /case-studies/custom-domain-certificates/, title: "Loading certificates on demand for sellers’ own domains", result: "10 servers to 4 · New domains work on their first request", refs: [8450]}
+- {id: quantum, group: Security, featured: true, url: /case-studies/post-quantum-encryption/, title: "Preparing payment data for quantum computers", result: "2.9 million rows re-encrypted · Post-quantum TLS on the paths we control", refs: [9333, 9549, 9335, 9368, 9336, 9334, 9672]}
+- {id: opensource, group: Security, url: /case-studies/open-sourcing-gumroad/, title: "Making a payments codebase safe to publish", result: "9,680 files published · 15+ security findings fixed first"}

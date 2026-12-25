@@ -3,18 +3,19 @@ layout: profile-page
 title: Engineering Case Studies
 heading: Case Studies
 title_separator: "|"
-lede: A selection of production engineering problems I've solved, the decisions behind them and the measurable results.
-description: "Engineering case studies on AWS costs, database migrations, caching, background jobs and deployments."
+lede: Production problems I've worked on at Gumroad, with the decisions, the numbers and the trade-offs.
+description: "Engineering case studies on AWS costs, AI agents, databases, reliability and security, with measurements, charts and diagrams."
 permalink: /engineering/
 ---
-{% for study in site.data.studies %}
-<article class="row study" id="{{ study.id }}">
-  <div class="row__label">0{{ forloop.index }} / {{ study.label }}</div>
+{% assign groups = "Cloud costs,AI systems,Databases,Reliability,Security" | split: "," %}
+{% for g in groups %}
+<section class="row">
+  <h2 class="row__label">{{ g }}</h2>
   <div class="row__body">
-    <h2><a href="{{ study.url | relative_url }}">{{ study.title }}</a></h2>
-    <p>{{ study.result }}</p>
-    <a href="{{ study.url | relative_url }}">Read the case study →</a>
+  {% for study in site.data.studies %}{% if study.group == g %}
+  <a class="study-link" id="{{ study.id }}" href="{{ study.url | relative_url }}"><span>{{ study.title }}</span><span aria-hidden="true">→</span><small>{{ study.result }}</small></a>
+  {% endif %}{% endfor %}
   </div>
-</article>
+</section>
 {% endfor %}
 {% include study-contact.html %}

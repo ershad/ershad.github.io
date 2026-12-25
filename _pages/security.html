@@ -1,21 +1,32 @@
 ---
 layout: profile-page
 title: Security
-lede: Some of my security bug findings.
-description: "Security findings at GitHub, Gumroad and Prezi."
+lede: Security work at Gumroad, and bugs I've found elsewhere.
+description: "Security work at Gumroad, including encryption, audits and patching, and bug bounty findings at GitHub and Prezi."
 permalink: '/security'
 ---
 
   <section class="row">
-    <h2 class="row__label">Findings</h2>
+    <h2 class="row__label">At Gumroad</h2>
+    <div class="row__body">
+      <ul class="plain">
+        <li><strong>Encryption.</strong> Moved 2.9 million rows of tax IDs and bank account numbers from RSA to AES-256,
+        and brought post-quantum TLS to the paths we control. <a href="{{ '/case-studies/post-quantum-encryption/' | relative_url }}">Read the case study</a>.</li>
+        <li><strong>Open source.</strong> Led the review and fixed more than 15 findings, including those from a third-party audit, before
+        the code was published. <a href="{{ '/case-studies/open-sourcing-gumroad/' | relative_url }}">Read the case study</a>.</li>
+        <li><strong>Patching.</strong> Moved the servers off an end-of-life operating system and rolled a kernel security fix across all 66 production
+        hosts in October 2026. Updated nginx the day after a serious flaw was announced in November.</li>
+        <li><strong>Accounts.</strong> Built two-factor authentication after stopping a distributed password-guessing attack, and enabled it for every user.</li>
+      </ul>
+    </div>
+  </section>
+  <section class="row">
+    <h2 class="row__label">Bug bounties</h2>
     <div class="row__body">
       <ul class="plain">
         <li><strong>GitHub.</strong> Found a
         <a href="https://bounty.github.com/researchers/ershad.html">security bug</a> related to forked
         private GitHub gists, and was awarded a bounty for it.</li>
-        <li><strong>Gumroad.</strong> Found and fixed vulnerabilities in authentication and access control.
-        Led the security review and fixed findings from a third-party audit before we
-        <a href="https://github.com/antiwork/gumroad">open-sourced Gumroad</a>.</li>
         <li><strong>Prezi.</strong> Found a vulnerability that could be used to retrieve the titles of
         other users' private presentations, and was awarded a bounty for it.</li>
       </ul>

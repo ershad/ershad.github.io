@@ -1,0 +1,7 @@
+{% assign c = include.chart %}<figure class="fig" role="group" aria-label="{{ c.title | escape }}">
+<figcaption>{{ c.title }}</figcaption>
+<table class="bars"><thead class="sr"><tr><th scope="col">Item</th><th scope="col">Value</th></tr></thead><tbody>
+{% for r in c.rows %}<tr class="{{ r.tone | default: 'after' }}"><th scope="row">{{ r.k }}{% if r.d %}<small>{{ r.d }}</small>{% endif %}</th><td><span class="bars__v">{{ r.v }}</span><span class="bars__t" aria-hidden="true">{% if r.w != 0 %}<i style="width:{{ r.w }}%"></i>{% endif %}</span></td></tr>
+{% endfor %}</tbody></table>
+{% if c.note %}<p class="fig__note">{{ c.note }}</p>{% endif %}
+</figure>
